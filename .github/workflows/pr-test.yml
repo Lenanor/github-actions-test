@@ -1,0 +1,26 @@
+name: PR test
+
+on:
+  pull_request:
+    - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # checka ut koden
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      # installera rätt java version
+      - name: setup java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+
+      # bygg och kör tester
+      - name: build and test
+        run: mvn clean verify
